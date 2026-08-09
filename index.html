@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locket Ari - Quản lý Locket</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-camera" style="font-size: 48px; color: #38bdf8; margin-bottom: 20px;"></i>
+                <h1>Locket Ari</h1>
+                <p>Quản lý Locket của bạn</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="emailInput">Email / Số điện thoại</label>
+                    <input type="text" id="emailInput" placeholder="Nhập email hoặc số điện thoại" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="passwordInput">Mật khẩu Locket</label>
+                    <input type="password" id="passwordInput" placeholder="Nhập mật khẩu" required>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">Đăng nhập</button>
+            </form>
+
+            <div class="login-footer">
+                <p>Demo: Email bất kỳ, Mật khẩu: 123456</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appScreen" class="screen">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 id="headerTitle">Trang chủ</h1>
+            <div id="userStatusIcon" class="user-status">
+                <span id="userInitial" class="avatar-small">A</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard/Home Screen -->
+            <div id="dashboardView" class="view active">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <span id="profileInitial">A</span>
+                    </div>
+                    <h2 id="displayName">User Account</h2>
+                    <p id="profileEmail">user@example.com</p>
+                    <a id="profileLink" href="#" target="_blank" class="profile-link">
+                        <i class="fas fa-link"></i> Xem trang cá nhân
+                    </a>
+                </div>
+
+                <!-- Account Info Table -->
+                <div class="info-section">
+                    <h3>Thông tin chi tiết</h3>
+                    <div class="info-table">
+                        <div class="info-row">
+                            <span class="info-label">UID:</span>
+                            <span id="infoUID" class="info-value">12345678</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Username:</span>
+                            <span id="infoUsername" class="info-value">username123</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Số điện thoại:</span>
+                            <span id="infoPhone" class="info-value">0123456789</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Trạng thái đăng nhập:</span>
+                            <span id="infoStatus" class="info-value status-online">
+                                <i class="fas fa-circle"></i> Online
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logout Button -->
+                <button id="logoutBtn" class="btn-danger btn-full" style="margin-top: 20px;">
+                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                </button>
+            </div>
+
+            <!-- Slot Hunting Screen -->
+            <div id="slotHuntingView" class="view">
+                <div class="section-title">
+                    <i class="fas fa-bullseye"></i>
+                    <h2>Canh Slot Celebrity</h2>
+                </div>
+
+                <!-- Feature Locked Notice -->
+                <div id="slotLockedNotice" class="locked-notice">
+                    <i class="fas fa-lock"></i>
+                    <h3>Tính năng bị khóa</h3>
+                    <p>Nâng cấp VIP để mở khóa tính năng Canh Slot</p>
+                    <button class="btn-primary" onclick="showPricingModal()">
+                        <i class="fas fa-unlock"></i> Xem ngay
+                    </button>
+                </div>
+
+                <!-- Slot Content (Hidden by default) -->
+                <div id="slotContent" class="slot-content" style="display: none;">
+                    <div class="celebrity-list">
+                        <div class="list-header">
+                            <input type="text" id="celebSearch" placeholder="Tìm kiếm Celebrity...">
+                            <button class="btn-secondary" onclick="autoCheckSlots()">
+                                <i class="fas fa-sync"></i> Kiểm tra tất cả
+                            </button>
+                        </div>
+
+                        <div id="celebrityListContainer" class="celebrity-items">
+                            <!-- Celebrity items will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-Account Add Screen -->
+            <div id="multiAddView" class="view">
+                <div class="section-title">
+                    <i class="fas fa-users"></i>
+                    <h2>Thêm bạn hàng loạt</h2>
+                </div>
+
+                <!-- Feature Locked Notice -->
+                <div id="multiAddLockedNotice" class="locked-notice">
+                    <i class="fas fa-lock"></i>
+                    <h3>Tính năng bị khóa</h3>
+                    <p>Nâng cấp VIP để mở khóa tính năng Thêm bạn hàng loạt</p>
+                    <button class="btn-primary" onclick="showPricingModal()">
+                        <i class="fas fa-unlock"></i> Xem ngay
+                    </button>
+                </div>
+
+                <!-- Multi Add Content (Hidden by default) -->
+                <div id="multiAddContent" class="multi-add-content" style="display: none;">
+                    <div class="form-section">
+                        <h3>Danh sách tài khoản</h3>
+                        <textarea id="accountList" placeholder="Email|Mật khẩu&#10;Email|Mật khẩu&#10;..." 
+                                  class="textarea-large"></textarea>
+                        <small>Mỗi dòng một tài khoản (Email|Mật khẩu)</small>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Celebrity cần thêm</h3>
+                        <input type="text" id="celebTarget" placeholder="Nhập Username hoặc UID" class="input-full">
+                    </div>
+
+                    <div class="progress-section" id="progressSection" style="display: none;">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <p id="progressText" class="progress-text">0 / 0</p>
+                    </div>
+
+                    <button id="addFrAllBtn" class="btn-primary btn-full" onclick="addFriendsMultiple()">
+                        <i class="fas fa-plus-circle"></i> Thêm bạn tất cả
+                    </button>
+
+                    <div id="resultsList" class="results-list" style="display: none;">
+                        <!-- Results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIP Upgrade Screen -->
+            <div id="vipView" class="view">
+                <div class="section-title">
+                    <i class="fas fa-crown"></i>
+                    <h2>Nâng cấp VIP</h2>
+                </div>
+
+                <div id="vipContent" class="vip-content">
+                    <div class="vip-benefits">
+                        <h3>Lợi ích VIP</h3>
+                        <ul class="benefits-list">
+                            <li><i class="fas fa-check"></i> Canh slot celebrity không giới hạn</li>
+                            <li><i class="fas fa-check"></i> Thêm bạn hàng loạt từ nhiều tài khoản</li>
+                            <li><i class="fas fa-check"></i> Ưu tiên hỗ trợ khách hàng</li>
+                            <li><i class="fas fa-check"></i> Tính năng đặc biệt mới hàng tháng</li>
+                            <li><i class="fas fa-check"></i> Không có quảng cáo</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-primary btn-full" onclick="showPricingModal()" style="margin-top: 20px;">
+                        <i class="fas fa-star"></i> Xem gói cước
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchView('dashboard')">
+                <i class="fas fa-home"></i>
+                <span>Trang chủ</span>
+            </button>
+            <button class="nav-item" onclick="switchView('slotHunting')">
+                <i class="fas fa-bullseye"></i>
+                <span>Canh Slot</span>
+            </button>
+            <button class="nav-item" onclick="switchView('multiAdd')">
+                <i class="fas fa-users"></i>
+                <span>Thêm bạn</span>
+            </button>
+            <button class="nav-item" onclick="switchView('vip')">
+                <i class="fas fa-crown"></i>
+                <span>VIP</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Pricing Modal -->
+    <div id="pricingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Chọn gói cước</h2>
+                <button class="close-btn" onclick="closePricingModal()">&times;</button>
+            </div>
+
+            <div class="pricing-cards">
+                <div class="price-card">
+                    <h3>1 Ngày</h3>
+                    <div class="price">9.999 VND</div>
+                    <button class="btn-primary" onclick="selectPackage('1day', 9.999)">Chọn</button>
+                </div>
+
+                <div class="price-card featured">
+                    <div class="badge">Phổ biến</div>
+                    <h3>1 Tuần</h3>
+                    <div class="price">49.999 VND</div>
+                    <button class="btn-primary" onclick="selectPackage('1week', 49.999)">Chọn</button>
+                </div>
+
+                <div class="price-card">
+                    <h3>1 Tháng</h3>
+                    <div class="price">199.999 VND</div>
+                    <button class="btn-primary" onclick="selectPackage('1month', 199.999)">Chọn</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-content">
+            <div class="modal-header">
+                <h2>Thanh toán</h2>
+                <button class="close-btn" onclick="closePaymentModal()">&times;</button>
+            </div>
+
+            <div class="payment-container">
+                <div class="payment-section">
+                    <h3>Thông tin thanh toán</h3>
+                    <div class="info-box">
+                        <p><strong>Gói:</strong> <span id="paymentPackage">1 Ngày</span></p>
+                        <p><strong>Số tiền:</strong> <span id="paymentAmount">9.999</span> VND</p>
+                    </div>
+                </div>
+
+                <div class="payment-section">
+                    <h3>Quét mã QR để thanh toán</h3>
+                    <div id="qrContainer" class="qr-container">
+                        <i class="fas fa-qrcode" style="font-size: 120px; color: #38bdf8;"></i>
+                        <p>Mã QR VietQR / SePay</p>
+                    </div>
+                </div>
+
+                <div class="payment-section">
+                    <h3>Hoặc chuyển khoản ngân hàng</h3>
+                    <div class="bank-info">
+                        <div class="bank-detail">
+                            <strong>Ngân hàng:</strong> Vietcombank
+                        </div>
+                        <div class="bank-detail">
+                            <strong>Số tài khoản:</strong> 0123456789
+                        </div>
+                        <div class="bank-detail">
+                            <strong>Chủ tài khoản:</strong> Locket Ari
+                        </div>
+                        <div class="bank-detail">
+                            <strong>Số tiền:</strong> <span id="bankAmount">9.999</span> VND
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-section">
+                    <p class="payment-note">💡 Hệ thống sẽ tự động mở khóa tính năng khi nhận được tiền</p>
+                </div>
+
+                <button class="btn-success btn-full" onclick="completePayment()">
+                    <i class="fas fa-check-circle"></i> Đã thanh toán
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
